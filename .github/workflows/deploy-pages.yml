@@ -40,6 +40,7 @@ jobs:
         env:
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
           PUBLIC_360_VIDEO_URL: ${{ secrets.PUBLIC_360_VIDEO_URL }}
+          PUBLIC_360_COMPATIBLE_VIDEO_URL: ${{ secrets.PUBLIC_360_COMPATIBLE_VIDEO_URL }}
 
       - name: Add custom domain
         if: ${{ vars.PUBLIC_SITE_URL != '' }}

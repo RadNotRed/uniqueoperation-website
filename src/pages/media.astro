@@ -11,6 +11,8 @@ const ytUrl = `https://youtu.be/${videoId}`;
 const posterUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
 const defaultHostedVideoUrl =
   'https://pub-03fbaa27382f4f55a8763d8eba923b7c.r2.dev/drone-360-v1.mp4';
+const defaultCompatibleVideoUrl =
+  'https://pub-03fbaa27382f4f55a8763d8eba923b7c.r2.dev/drone-360-h264-4k-v1.mp4';
 const localVideoExists = existsSync(
   fileURLToPath(new URL('../../public/videos/drone-360.mp4', import.meta.url))
 );
@@ -19,6 +21,9 @@ const videoUrl =
   (localVideoExists
     ? sitePath('/videos/drone-360.mp4')
     : defaultHostedVideoUrl);
+const compatibleVideoUrl =
+  import.meta.env.PUBLIC_360_COMPATIBLE_VIDEO_URL?.trim() ||
+  defaultCompatibleVideoUrl;
 ---
 
 <Layout
@@ -62,6 +67,7 @@ const videoUrl =
           videoUrl ? (
             <Video360Viewer
               videoUrl={videoUrl}
+              compatibleVideoUrl={compatibleVideoUrl}
               posterUrl={posterUrl}
               fallbackUrl={ytUrl}
             />

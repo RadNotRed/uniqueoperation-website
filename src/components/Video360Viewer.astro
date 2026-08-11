@@ -1,11 +1,12 @@
 ---
 interface Props {
   videoUrl: string;
+  compatibleVideoUrl?: string;
   posterUrl: string;
   fallbackUrl: string;
 }
 
-const { videoUrl, posterUrl, fallbackUrl } = Astro.props;
+const { videoUrl, compatibleVideoUrl, posterUrl, fallbackUrl } = Astro.props;
 ---
 
 <div class="viewer-360" data-video-360>
@@ -19,6 +20,7 @@ const { videoUrl, posterUrl, fallbackUrl } = Astro.props;
     <video
       data-video
       data-src={videoUrl}
+      data-compatible-src={compatibleVideoUrl}
       poster={posterUrl}
       preload="none"
       playsinline
@@ -232,7 +234,15 @@ const { videoUrl, posterUrl, fallbackUrl } = Astro.props;
     const initializePlayer = (): boolean => {
       if (viewerReady) return true;
 
-      const videoSource = video.dataset.src;
+      const prefersCompatibleSource = /Firefox\/|FxiOS\//.test(
+        navigator.userAgent
+      );
+      const supportsAv1 =
+        video.canPlayType('video/mp4; codecs="av01.0.13M.08"') !== '';
+      const videoSource =
+        video.dataset.compatibleSrc && (prefersCompatibleSource || !supportsAv1)
+          ? video.dataset.compatibleSrc
+          : video.dataset.src;
       if (!videoSource) {
         status.textContent =
           'The direct 360° video is unavailable. Please use the YouTube link below.';

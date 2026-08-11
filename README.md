@@ -37,6 +37,9 @@ override it with either of these options:
 2. Set `PUBLIC_360_VIDEO_URL` to a direct HTTPS MP4/WebM URL. Remote video hosts
    must allow cross-origin requests from the website domain.
 
+Firefox and browsers without AV1 support use the lighter H.264 source. Override
+it with `PUBLIC_360_COMPATIBLE_VIDEO_URL` when replacing that file.
+
 For GitHub Pages, add `PUBLIC_360_VIDEO_URL` under **Settings → Secrets and
 variables → Actions → Variables** only when replacing the current R2 video URL.
 The R2 browser-access policy is stored at `config/r2-cors.json`.
