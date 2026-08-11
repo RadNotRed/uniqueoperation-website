@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Drone body -->
+  <rect x="24" y="26" width="16" height="12" rx="3" fill="#38bdf8"/>
+  <!-- Arms -->
+  <line x1="24" y1="29" x2="8" y2="20" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="40" y1="29" x2="56" y2="20" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="24" y1="35" x2="8" y2="44" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="40" y1="35" x2="56" y2="44" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Propellers -->
+  <ellipse cx="8" cy="18" rx="7" ry="2.5" fill="#0284c7" opacity="0.9"/>
+  <ellipse cx="56" cy="18" rx="7" ry="2.5" fill="#0284c7" opacity="0.9"/>
+  <ellipse cx="8" cy="46" rx="7" ry="2.5" fill="#0284c7" opacity="0.9"/>
+  <ellipse cx="56" cy="46" rx="7" ry="2.5" fill="#0284c7" opacity="0.9"/>
+  <!-- Camera -->
+  <circle cx="32" cy="40" r="3" fill="#0f172a"/>
+  <circle cx="32" cy="40" r="1.5" fill="#38bdf8" opacity="0.6"/>
+</svg>

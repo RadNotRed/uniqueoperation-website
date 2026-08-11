@@ -1,0 +1,1100 @@
+---
+import { sitePath } from '../utils/sitePath';
+
+const navLinks = [
+  { route: '/', label: 'Home' },
+  { route: '/services', label: 'Services' },
+  { route: '/media', label: 'Media' },
+  { route: '/faq', label: 'FAQ' },
+  { route: '/about', label: 'About' },
+  { route: '/contact', label: 'Contact' },
+].map((link) => ({ ...link, href: sitePath(link.route) }));
+
+const base =
+  import.meta.env.BASE_URL === '/'
+    ? ''
+    : import.meta.env.BASE_URL.replace(/\/$/, '');
+const pathname = base
+  ? Astro.url.pathname.slice(base.length) || '/'
+  : Astro.url.pathname;
+const path = pathname.replace(/\/$/, '') || '/';
+
+function isActive(route: string) {
+  if (route === '/') return path === '/';
+  return path.startsWith(route);
+}
+---
+
+<header class="header" id="site-header">
+  <div class="container header-inner">
+    <a href={sitePath('/')} class="logo" aria-label="Unique Operation homepage">
+      <svg
+        class="logo-icon"
+        viewBox="0 0 48 48"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <line
+          x1="18"
+          y1="21"
+          x2="6"
+          y2="14"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"></line>
+        <line
+          x1="30"
+          y1="21"
+          x2="42"
+          y2="14"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"></line>
+        <line
+          x1="18"
+          y1="27"
+          x2="6"
+          y2="34"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"></line>
+        <line
+          x1="30"
+          y1="27"
+          x2="42"
+          y2="34"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"></line>
+
+        <rect
+          x="17"
+          y="18"
+          width="14"
+          height="12"
+          rx="3"
+          fill="currentColor"
+          opacity="0.15"
+          stroke="currentColor"
+          stroke-width="1.5"></rect>
+
+        <ellipse
+          cx="6"
+          cy="12"
+          rx="5.5"
+          ry="2"
+          fill="currentColor"
+          opacity="0.7"></ellipse>
+        <ellipse
+          cx="42"
+          cy="12"
+          rx="5.5"
+          ry="2"
+          fill="currentColor"
+          opacity="0.7"></ellipse>
+        <ellipse
+          cx="6"
+          cy="36"
+          rx="5.5"
+          ry="2"
+          fill="currentColor"
+          opacity="0.7"></ellipse>
+        <ellipse
+          cx="42"
+          cy="36"
+          rx="5.5"
+          ry="2"
+          fill="currentColor"
+          opacity="0.7"></ellipse>
+
+        <circle cx="24" cy="30" r="2.5" fill="currentColor"></circle>
+        <circle cx="24" cy="30" r="1" fill="var(--bg)" opacity="0.6"></circle>
+      </svg>
+      <span class="logo-wordmark">
+        Unique <span class="logo-op">Operation</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={['nav-link', { active: isActive(link.route) }]}
+            aria-current={isActive(link.route) ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <div class="search-container" id="search-container">
+        <button
+          id="search-btn"
+          class="icon-btn search-btn"
+          aria-label="Open search"
+          title="Search website"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="search-icon-svg"
+            aria-hidden="true"
+            style="width: 20px; height: 20px;"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <div class="search-box" id="search-box">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search pages, services, FAQs..."
+            aria-label="Search website"
+            autocomplete="off"
+          />
+          <button
+            id="search-clear"
+            class="search-clear-btn"
+            aria-label="Clear search"
+            style="display: none;"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="search-results" id="search-results" style="display: none;">
+        </div>
+      </div>
+
+      <button
+        id="theme-toggle"
+        class="icon-btn theme-btn"
+        aria-label="Toggle color theme"
+        title="Toggle dark / light mode"
+      >
+        <svg
+          class="icon-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+
+        <svg
+          class="icon-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+        </svg>
+      </button>
+
+      <a href={sitePath('/contact')} class="btn btn-primary btn-sm cta-btn">
+        Get a Quote
+      </a>
+
+      <button
+        id="mobile-toggle"
+        class="icon-btn hamburger"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="mobile-nav" aria-hidden="true">
+    <nav>
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={['mobile-link', { active: isActive(link.route) }]}
+            aria-current={isActive(link.route) ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a href={sitePath('/contact')} class="btn btn-primary mobile-cta">
+        Get a Quote
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    height: var(--header-h);
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--glass-border);
+    transition: box-shadow var(--ease-base);
+  }
+
+  .header.scrolled {
+    box-shadow: var(--shadow-md);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    gap: var(--sp-4);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--accent);
+    transition: transform var(--ease-spring);
+  }
+
+  .logo:hover .logo-icon {
+    transform: rotate(-8deg) scale(1.1);
+  }
+
+  .logo-wordmark {
+    font-family: var(--font-display);
+    font-size: 1.16rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .logo-dash {
+    color: var(--text-muted);
+    margin-inline: 1px;
+  }
+  .logo-op {
+    color: var(--accent);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-1);
+  }
+
+  @media (max-width: 767px) {
+    .nav {
+      display: none;
+    }
+
+    .search-container,
+    .theme-btn {
+      display: none;
+    }
+
+    .header-inner {
+      padding-inline: 1rem;
+    }
+
+    .logo-wordmark {
+      font-size: 1rem;
+    }
+  }
+
+  .nav-link {
+    position: relative;
+    padding: var(--sp-2) var(--sp-4);
+    border-radius: var(--r-full);
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition:
+      color var(--ease-fast),
+      background var(--ease-fast);
+    white-space: nowrap;
+  }
+
+  .nav-link:hover {
+    color: var(--text);
+    background: var(--border-subtle);
+  }
+
+  .nav-link.active {
+    color: var(--text);
+    font-weight: 600;
+    background: var(--bg-card);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .nav-link.active::after {
+    display: none;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--r-full);
+    color: var(--text-muted);
+    transition:
+      color var(--ease-fast),
+      background var(--ease-fast),
+      transform var(--ease-spring);
+  }
+
+  .icon-btn:hover {
+    color: var(--text);
+    background: var(--border-subtle);
+    transform: scale(1.08);
+  }
+
+  .theme-btn svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  :global([data-theme='dark']) .icon-sun {
+    display: block;
+  }
+  :global([data-theme='dark']) .icon-moon {
+    display: none;
+  }
+  :global([data-theme='light']) .icon-sun {
+    display: none;
+  }
+  :global([data-theme='light']) .icon-moon {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .icon-sun {
+      display: block;
+    }
+    :global(:root:not([data-theme])) .icon-moon {
+      display: none;
+    }
+  }
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme])) .icon-sun {
+      display: none;
+    }
+    :global(:root:not([data-theme])) .icon-moon {
+      display: block;
+    }
+  }
+
+  .cta-btn {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .cta-btn {
+      display: inline-flex;
+    }
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: var(--sp-2);
+  }
+
+  .hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--text);
+    border-radius: var(--r-full);
+    transition:
+      transform var(--ease-base),
+      opacity var(--ease-base);
+    transform-origin: center;
+  }
+
+  .hamburger[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .hamburger[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .hamburger[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  @media (min-width: 768px) {
+    .hamburger {
+      display: none;
+    }
+  }
+
+  .mobile-nav {
+    overflow: hidden;
+    max-height: 0;
+    transition:
+      max-height var(--ease-slow),
+      opacity var(--ease-base);
+    opacity: 0;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .mobile-nav.open {
+    max-height: 400px;
+    opacity: 1;
+  }
+
+  .mobile-nav nav {
+    display: flex;
+    flex-direction: column;
+    padding: var(--sp-4) var(--sp-6) var(--sp-6);
+    gap: var(--sp-2);
+  }
+
+  .mobile-link {
+    padding: var(--sp-3) var(--sp-4);
+    border-radius: var(--r-md);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    color: var(--text-muted);
+    transition:
+      color var(--ease-fast),
+      background var(--ease-fast);
+  }
+
+  .mobile-link:hover,
+  .mobile-link.active {
+    color: var(--accent);
+    background: var(--accent-subtle);
+  }
+
+  .mobile-cta {
+    margin-top: var(--sp-4);
+    width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .mobile-nav {
+      display: none;
+    }
+  }
+
+  .search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-btn {
+    color: var(--text-muted);
+    transition: color var(--ease-base);
+  }
+
+  .search-btn:hover {
+    color: var(--accent);
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.2s ease;
+    margin-left: 0;
+  }
+
+  .search-container.active .search-box {
+    width: 240px;
+    opacity: 1;
+    margin-left: var(--sp-2);
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: var(--sp-2) var(--sp-8) var(--sp-2) var(--sp-3);
+    font-size: var(--text-sm);
+    font-family: var(--font-body);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--r-full);
+    color: var(--text);
+    outline: none;
+    transition:
+      border-color var(--ease-fast),
+      box-shadow var(--ease-fast);
+  }
+
+  .search-box input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-subtle);
+    background: var(--bg-card);
+  }
+
+  .search-clear-btn {
+    position: absolute;
+    right: var(--sp-3);
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text-subtle);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    transition: color var(--ease-fast);
+  }
+
+  .search-clear-btn:hover {
+    color: var(--text-muted);
+  }
+
+  .search-clear-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  :global(.search-results) {
+    position: absolute;
+    top: calc(100% + var(--sp-3));
+    right: 0;
+    width: 360px;
+    max-height: 400px;
+    overflow-y: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow:
+      var(--shadow-lg),
+      0 10px 30px -10px rgba(0, 0, 0, 0.25);
+    z-index: 210;
+    display: flex;
+    flex-direction: column;
+    padding: var(--sp-2);
+    gap: var(--sp-1);
+    animation: searchSlideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :global(.search-results::-webkit-scrollbar) {
+    width: 6px;
+  }
+  :global(.search-results::-webkit-scrollbar-track) {
+    background: transparent;
+  }
+  :global(.search-results::-webkit-scrollbar-thumb) {
+    background: var(--border);
+    border-radius: var(--r-full);
+  }
+  :global(.search-results::-webkit-scrollbar-thumb:hover) {
+    background: var(--text-muted);
+  }
+
+  @keyframes searchSlideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  :global(.search-result-item) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: var(--sp-3) var(--sp-4);
+    color: var(--text);
+    text-decoration: none;
+    border-radius: var(--r-md);
+    transition:
+      background var(--ease-fast),
+      box-shadow var(--ease-fast);
+    border-left: 3px solid transparent;
+  }
+
+  :global(.search-result-item:hover) {
+    background: var(--bg-secondary);
+    border-left-color: var(--accent);
+  }
+
+  :global(.search-result-title) {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--text);
+    transition: color var(--ease-fast);
+  }
+
+  :global(.search-result-item:hover .search-result-title) {
+    color: var(--accent);
+  }
+
+  :global(.search-result-desc) {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  :global(.search-no-results) {
+    padding: var(--sp-6) var(--sp-4);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+  }
+
+  @keyframes searchSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .search-container.active .search-box {
+      width: 160px;
+    }
+    :global(.search-results) {
+      width: 280px;
+    }
+  }
+</style>
+
+<script>
+  const runtimeBase =
+    import.meta.env.BASE_URL === '/'
+      ? ''
+      : import.meta.env.BASE_URL.replace(/\/$/, '');
+
+  function clientSitePath(path: string): string {
+    const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+    return normalizedPath === '/'
+      ? `${runtimeBase}/`
+      : `${runtimeBase}${normalizedPath}`;
+  }
+
+  function initTheme(): void {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn || btn.dataset.themeInit) return;
+    btn.dataset.themeInit = 'true';
+
+    btn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('uop-theme', next);
+        document.cookie =
+          'uop-theme=' + next + '; path=/; max-age=31536000; SameSite=Lax';
+      } catch (_) {}
+    });
+  }
+
+  function initMobile(): void {
+    const toggle = document.getElementById('mobile-toggle');
+    const nav = document.getElementById('mobile-nav');
+    if (!toggle || !nav || toggle.dataset.mobileInit) return;
+    toggle.dataset.mobileInit = 'true';
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open', !expanded);
+      nav.setAttribute('aria-hidden', String(expanded));
+      toggle.setAttribute('aria-label', expanded ? 'Open menu' : 'Close menu');
+    });
+
+    nav.querySelectorAll('a').forEach((a) =>
+      a.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('open');
+        nav.setAttribute('aria-hidden', 'true');
+        toggle.setAttribute('aria-label', 'Open menu');
+      })
+    );
+  }
+
+  function initScroll(): void {
+    const header = document.getElementById('site-header');
+    if (!header || header.dataset.scrollInit) return;
+    header.dataset.scrollInit = 'true';
+
+    const update = () =>
+      header.classList.toggle('scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  function initSearch(): void {
+    const container = document.getElementById('search-container');
+    const btn = document.getElementById('search-btn');
+    const box = document.getElementById('search-box');
+    const input = document.getElementById(
+      'search-input'
+    ) as HTMLInputElement | null;
+    const clearBtn = document.getElementById('search-clear');
+    const results = document.getElementById('search-results');
+
+    if (
+      !container ||
+      !btn ||
+      !box ||
+      !input ||
+      !clearBtn ||
+      !results ||
+      container.dataset.searchInit
+    )
+      return;
+    container.dataset.searchInit = 'true';
+
+    let searchIndex: any[] | null = null;
+    let isLoading = false;
+
+    async function loadIndex(): Promise<void> {
+      if (searchIndex || isLoading) return;
+      isLoading = true;
+      try {
+        const res = await fetch(clientSitePath('/search-index.json'));
+        if (res.ok) {
+          searchIndex = await res.json();
+        }
+      } catch (err) {
+        console.error('Failed to load search index:', err);
+      } finally {
+        isLoading = false;
+      }
+    }
+
+    function toggleSearch(): void {
+      const active = container.classList.toggle('active');
+      if (active) {
+        input.focus();
+        loadIndex(); // Lazy load index on click
+      } else {
+        input.value = '';
+        results.style.display = 'none';
+        clearBtn.style.display = 'none';
+      }
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleSearch();
+    });
+
+    box.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
+    input.addEventListener('focus', () => {
+      loadIndex(); // Lazy load index on focus
+    });
+
+    input.addEventListener('input', () => {
+      const query = input.value.trim().toLowerCase();
+
+      if (query === '') {
+        clearBtn.style.display = 'none';
+        results.style.display = 'none';
+        return;
+      }
+
+      clearBtn.style.display = 'block';
+
+      if (!searchIndex) {
+        results.innerHTML = `
+          <div class="search-no-results">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; animation: searchSpin 1s linear infinite; opacity: 0.7;">
+              <line x1="12" y1="2" x2="12" y2="6"></line>
+              <line x1="12" y1="18" x2="12" y2="22"></line>
+              <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+              <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+              <line x1="2" y1="12" x2="6" y2="12"></line>
+              <line x1="18" y1="12" x2="22" y2="12"></line>
+              <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+              <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+            </svg>
+            <span>Searching site index...</span>
+          </div>
+        `;
+        results.style.display = 'flex';
+        loadIndex().then(() => {
+          if (input.value.trim()) input.dispatchEvent(new Event('input'));
+        });
+        return;
+      }
+
+      const queryWords = query.split(/\s+/).filter(Boolean);
+      const scoredResults = searchIndex
+        .map((item) => {
+          let score = 0;
+          const titleLower = item.title.toLowerCase();
+          const descLower = item.description.toLowerCase();
+          const textLower = item.text.toLowerCase();
+
+          queryWords.forEach((word) => {
+            if (titleLower.includes(word)) score += 10;
+            if (descLower.includes(word)) score += 5;
+            if (textLower.includes(word)) score += 1;
+          });
+
+          let displayDesc = item.description;
+          let fragment = '';
+
+          if (score > 0) {
+            const firstMatchWord = queryWords.find((w) =>
+              textLower.includes(w)
+            );
+            if (firstMatchWord) {
+              const matchIdxInText = textLower.indexOf(firstMatchWord);
+              if (matchIdxInText !== -1) {
+                const start = Math.max(0, matchIdxInText - 40);
+                const end = Math.min(
+                  item.text.length,
+                  matchIdxInText + firstMatchWord.length + 60
+                );
+                let snippet = item.text.substring(start, end);
+                if (start > 0) snippet = '...' + snippet;
+                if (end < item.text.length) snippet = snippet + '...';
+                displayDesc = snippet;
+
+                const words = item.text.split(/\s+/);
+                const wordMatchIdx = words.findIndex((w) =>
+                  w.toLowerCase().includes(firstMatchWord)
+                );
+                if (wordMatchIdx !== -1) {
+                  const fStart = Math.max(0, wordMatchIdx - 1);
+                  const fEnd = Math.min(words.length, wordMatchIdx + 2);
+                  fragment = words
+                    .slice(fStart, fEnd)
+                    .join(' ')
+                    .replace(/[^a-zA-Z0-9\s]/g, '');
+                }
+              }
+            }
+          }
+
+          const resultUrl = clientSitePath(item.url);
+          const finalUrl = fragment
+            ? `${resultUrl}#:~:text=${encodeURIComponent(fragment)}`
+            : resultUrl;
+
+          return { ...item, score, displayDesc, finalUrl };
+        })
+        .filter((item) => item.score > 0)
+        .sort((a, b) => b.score - a.score);
+
+      if (scoredResults.length === 0) {
+        results.innerHTML = `
+          <div class="search-no-results">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 24px; height: 24px; opacity: 0.5;">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+            <span>No results found</span>
+          </div>
+        `;
+      } else {
+        results.innerHTML = scoredResults
+          .slice(0, 5) // Limit to top 5 results
+          .map(
+            (item) => `
+            <a href="${item.finalUrl}" class="search-result-item">
+              <span class="search-result-title">${item.title}</span>
+              <span class="search-result-desc">${item.displayDesc}</span>
+            </a>
+          `
+          )
+          .join('');
+      }
+      results.style.display = 'flex';
+    });
+
+    clearBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      input.value = '';
+      input.focus();
+      clearBtn.style.display = 'none';
+      results.style.display = 'none';
+    });
+
+    document.addEventListener('click', () => {
+      container.classList.remove('active');
+      results.style.display = 'none';
+      clearBtn.style.display = 'none';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        container.classList.remove('active');
+        results.style.display = 'none';
+        clearBtn.style.display = 'none';
+      }
+    });
+  }
+
+  function handleTextFragment(): void {
+    document.querySelectorAll('mark.search-highlight').forEach((mark) => {
+      const parent = mark.parentNode;
+      if (parent) {
+        parent.replaceChild(
+          document.createTextNode(mark.textContent || ''),
+          mark
+        );
+        parent.normalize();
+      }
+    });
+
+    const hash = window.location.hash;
+    if (!hash.includes(':~:text=')) return;
+
+    const textParam = hash.split(':~:text=')[1];
+    if (!textParam) return;
+
+    const targetText = decodeURIComponent(textParam)
+      .replace(/[^a-zA-Z0-9\s]/g, '')
+      .trim();
+    if (!targetText) return;
+
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT,
+      null
+    );
+
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent) continue;
+
+      const tag = parent.tagName.toLowerCase();
+      if (
+        tag === 'script' ||
+        tag === 'style' ||
+        tag === 'nav' ||
+        parent.closest('header')
+      )
+        continue;
+
+      const nodeText = node.nodeValue || '';
+      const idx = nodeText.toLowerCase().indexOf(targetText.toLowerCase());
+      if (idx !== -1) {
+        const before = nodeText.substring(0, idx);
+        const match = nodeText.substring(idx, idx + targetText.length);
+        const after = nodeText.substring(idx + targetText.length);
+
+        const fragment = document.createDocumentFragment();
+        if (before) fragment.appendChild(document.createTextNode(before));
+
+        const mark = document.createElement('mark');
+        mark.textContent = match;
+        mark.className = 'search-highlight';
+        mark.style.backgroundColor = 'var(--accent-subtle)';
+        mark.style.color = 'var(--accent)';
+        mark.style.padding = '2px 4px';
+        mark.style.borderRadius = '4px';
+        mark.style.borderBottom = '2px solid var(--accent)';
+        fragment.appendChild(mark);
+
+        if (after) fragment.appendChild(document.createTextNode(after));
+
+        parent.replaceChild(fragment, node);
+
+        setTimeout(() => {
+          mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 100);
+
+        break;
+      }
+    }
+  }
+
+  function init(): void {
+    initTheme();
+    initMobile();
+    initScroll();
+    initSearch();
+    handleTextFragment();
+  }
+
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

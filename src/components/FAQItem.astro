@@ -1,0 +1,112 @@
+---
+interface Props {
+  question: string;
+  answer: string;
+  open?: boolean;
+}
+
+const { question, answer, open = false } = Astro.props;
+---
+
+<details class="faq-item" open={open || undefined}>
+  <summary class="faq-question">
+    <span class="faq-q-text">{question}</span>
+    <span class="faq-icon" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </span>
+  </summary>
+  <div class="faq-answer">
+    <p>{answer}</p>
+  </div>
+</details>
+
+<style>
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    background: var(--bg-card);
+    overflow: hidden;
+    transition:
+      border-color var(--ease-base),
+      box-shadow var(--ease-base);
+  }
+
+  .faq-item:hover,
+  .faq-item[open] {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding: var(--sp-5) var(--sp-6);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: background var(--ease-fast);
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+  .faq-question::marker {
+    display: none;
+  }
+
+  .faq-question:hover {
+    background: var(--accent-subtle);
+  }
+
+  .faq-q-text {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .faq-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--accent);
+    transition: transform var(--ease-base);
+  }
+
+  .faq-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    padding: 0 var(--sp-6) var(--sp-5);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .faq-answer p {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 72ch;
+    padding-top: var(--sp-4);
+  }
+</style>

@@ -1,0 +1,1577 @@
+---
+import Layout from '../layouts/Layout.astro';
+import skiesImage from '../assets/images/skies_the_limit.jpg';
+import actionImage from '../assets/images/gopro_360.jpg';
+import mappingImage from '../assets/images/photogrammetry_stream.jpg';
+import constructionImage from '../assets/images/construction_excavator.jpg';
+import { sitePath } from '../utils/sitePath';
+
+const capabilities = [
+  {
+    number: '01',
+    title: 'Aerial Cinematography',
+    copy: 'Cinematic 4K aerials shaped around your story, location, and point of view.',
+    meta: 'Land · Sea · Night',
+  },
+  {
+    number: '02',
+    title: 'Inspection & Mapping',
+    copy: 'Useful visual data for rooftops, towers, construction sites, and hard-to-reach assets.',
+    meta: 'Detail · Progress · Scale',
+  },
+  {
+    number: '03',
+    title: 'Immersive Capture',
+    copy: '360° drone video, GoPro action footage, and indoor flights that put viewers in the scene.',
+    meta: '360° · FPV · Indoor',
+  },
+];
+
+const stats = [
+  { value: '25+', label: 'years in technology' },
+  { value: '4K', label: 'aerial capture' },
+  { value: '360°', label: 'immersive views' },
+  { value: '107', label: 'FAA certified' },
+];
+
+const signals = [
+  'FAA PART 107 CERTIFIED',
+  'AERIAL CINEMATOGRAPHY',
+  '360° CAPTURE',
+  'INSPECTION & MAPPING',
+  'INDOOR FLIGHT',
+];
+---
+
+<Layout
+  title="Home"
+  description="Unique Operation creates FAA-certified drone cinematography, 360° aerial media, inspections, and unusual visual captures across Long Island and beyond."
+>
+  <section class="home-hero">
+    <div class="aurora aurora-one" aria-hidden="true"></div>
+    <div class="aurora aurora-two" aria-hidden="true"></div>
+    <div class="flight-grid" aria-hidden="true"></div>
+
+    <div class="container hero-layout">
+      <div class="hero-copy fade-up">
+        <h1>
+          <span class="title-line">A different</span>
+          <span class="title-line title-gradient">point of view.</span>
+        </h1>
+        <p class="hero-lead">
+          Cinematic drone work, immersive 360° capture, and visual intelligence
+          for places ordinary cameras cannot reach.
+        </p>
+        <div class="hero-actions">
+          <a href={sitePath('/contact')} class="btn btn-primary btn-lg">
+            Start a project
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <a href="#work" class="text-link">
+            Explore our work
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <div class="trust-row" aria-label="Service highlights">
+          <span>Licensed pilot</span>
+          <span>Fully insured</span>
+          <span>Custom missions</span>
+        </div>
+      </div>
+
+      <div class="hero-world fade-up" data-hero-world>
+        <div class="orbit orbit-one" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
+
+        <figure class="hero-image-card">
+          <img
+            src={skiesImage.src}
+            alt="Aerial view of a winter sunset over Long Island water"
+            width="1280"
+            height="720"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <figcaption>
+            <span class="image-location">Long Island Sound</span>
+            <span>40.87° N · 72.86° W</span>
+          </figcaption>
+        </figure>
+
+        <div class="drone-wrap" aria-label="Animated drone illustration">
+          <svg
+            class="hero-drone"
+            viewBox="0 0 220 130"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient
+                id="drone-scan-gradient"
+                x1="110"
+                y1="96"
+                x2="110"
+                y2="178"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stop-color="#68d8ff" stop-opacity="0.3"></stop>
+                <stop offset="1" stop-color="#68d8ff" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <path
+              class="drone-scan-beam"
+              d="M106 96h8l40 82H66l40-82Z"
+              fill="url(#drone-scan-gradient)"></path>
+            <g class="propellers">
+              <ellipse cx="35" cy="28" rx="31" ry="6"></ellipse>
+              <ellipse cx="185" cy="28" rx="31" ry="6"></ellipse>
+              <ellipse cx="35" cy="94" rx="31" ry="6"></ellipse>
+              <ellipse cx="185" cy="94" rx="31" ry="6"></ellipse>
+            </g>
+            <g class="drone-arms">
+              <path d="M92 53 38 31M128 53l54-22M92 72 38 91M128 72l54 19"
+              ></path>
+            </g>
+            <path
+              class="drone-body"
+              d="M81 47c3-7 10-11 18-11h22c8 0 15 4 18 11l6 21c2 8-4 16-13 16H88c-9 0-15-8-13-16l6-21Z"
+            ></path>
+            <path class="drone-top" d="M96 36h28l8 12H88l8-12Z"></path>
+            <g class="drone-camera">
+              <path d="M100 82h20v10c0 6-4 10-10 10s-10-4-10-10V82Z"></path>
+              <circle cx="110" cy="91" r="6"></circle>
+              <circle cx="108" cy="89" r="2"></circle>
+            </g>
+            <circle class="status-light" cx="136" cy="60" r="2.5"></circle>
+          </svg>
+        </div>
+
+        <div class="float-card flight-card">
+          <span class="float-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"
+              ><path d="M3 12h4l2-6 4 12 2-6h6"></path></svg
+            >
+          </span>
+          <span>
+            <small>Flight status</small>
+            Mission ready
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="signal-strip" aria-label="Key credentials">
+    <div class="signal-track" data-signal-track>
+      {
+        [0, 1, 2].map((groupIndex) => (
+          <div
+            class="signal-group"
+            aria-hidden={groupIndex === 0 ? undefined : 'true'}
+          >
+            {signals.map((signal) => (
+              <>
+                <span>{signal}</span>
+                <i aria-hidden="true" />
+              </>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="story-section" id="capabilities">
+    <div class="container story-layout">
+      <div class="story-visual fade-up">
+        <div class="image-stack">
+          <figure class="stack-main">
+            <img
+              src={actionImage.src}
+              alt="Action camera view of a climber on a mountain"
+              width="1280"
+              height="720"
+              loading="lazy"
+            />
+          </figure>
+          <div class="data-chip data-chip-one">
+            <strong>360°</strong>
+            <span>every direction</span>
+          </div>
+          <div class="focus-reticle" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+
+      <div class="story-copy fade-up">
+        <span class="section-kicker">Beyond the ordinary</span>
+        <h2>Made for the places that are <em>hard to frame.</em></h2>
+        <p>
+          Unique Operation blends technical experience with a pilot's eye. We
+          plan the airspace, find the angle, and deliver imagery that is useful,
+          memorable, and ready to share.
+        </p>
+        <a href={sitePath('/about')} class="arrow-link">
+          Why Unique Operation
+          <svg viewBox="0 0 24 24" aria-hidden="true"
+            ><path d="M5 12h14M13 6l6 6-6 6"></path></svg
+          >
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="capability-section">
+    <div class="container">
+      <div class="section-intro fade-up">
+        <span class="section-kicker">Capabilities</span>
+        <h2>One crew. More ways to see.</h2>
+        <p>
+          From a cinematic reveal to measurable site intelligence, every flight
+          begins with the outcome you need.
+        </p>
+      </div>
+
+      <div class="capability-list stagger">
+        {
+          capabilities.map((item) => (
+            <a href={sitePath('/services')} class="capability-row fade-up">
+              <span class="cap-number">{item.number}</span>
+              <span class="cap-title">{item.title}</span>
+              <span class="cap-copy">{item.copy}</span>
+              <span class="cap-meta">{item.meta}</span>
+              <span class="cap-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="work-section" id="work">
+    <div class="container">
+      <div class="work-heading fade-up">
+        <div>
+          <span class="section-kicker">Selected perspectives</span>
+          <h2>Work from above—and within.</h2>
+        </div>
+        <a href={sitePath('/media')} class="btn btn-ghost">View all media</a>
+      </div>
+
+      <div class="work-grid">
+        <a href={sitePath('/media')} class="work-card work-card-large fade-up">
+          <img
+            src={constructionImage.src}
+            alt="Construction equipment photographed from the air"
+            width="1280"
+            height="720"
+            loading="lazy"
+          />
+          <span class="work-shade"></span>
+          <span class="work-info">
+            <small>Commercial · Progress</small>
+            <strong>Construction intelligence</strong>
+          </span>
+          <span class="work-open" aria-hidden="true">↗</span>
+        </a>
+
+        <a href={sitePath('/media')} class="work-card fade-up">
+          <img
+            src={mappingImage.src}
+            alt="Photogrammetry measurements over a stream"
+            width="1280"
+            height="720"
+            loading="lazy"
+          />
+          <span class="work-shade"></span>
+          <span class="work-info">
+            <small>Mapping · Data</small>
+            <strong>Photogrammetry</strong>
+          </span>
+          <span class="work-open" aria-hidden="true">↗</span>
+        </a>
+
+        <a href={sitePath('/media')} class="work-card fade-up">
+          <img
+            src={actionImage.src}
+            alt="Immersive action camera perspective on a mountain"
+            width="1280"
+            height="720"
+            loading="lazy"
+          />
+          <span class="work-shade"></span>
+          <span class="work-info">
+            <small>Immersive · Action</small>
+            <strong>Inside the experience</strong>
+          </span>
+          <span class="work-open" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="container stats-layout">
+      <div class="stats-copy fade-up">
+        <span class="section-kicker">Built on experience</span>
+        <h2>Technology in the air. Judgment on the ground.</h2>
+      </div>
+      <div class="stats-grid stagger">
+        {
+          stats.map((stat) => (
+            <div class="stat fade-up">
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="closing-section">
+    <div class="container">
+      <div class="closing-card fade-up">
+        <div class="closing-glow" aria-hidden="true"></div>
+        <div class="closing-path" aria-hidden="true">
+          <svg viewBox="0 0 600 220" preserveAspectRatio="none">
+            <path
+              d="M-20 190C110 180 94 54 232 64c120 9 126 104 238 61 53-20 77-63 150-86"
+            ></path>
+          </svg>
+        </div>
+        <span class="section-kicker">Have something unusual in mind?</span>
+        <h2>Let's find the angle no one else can.</h2>
+        <p>Tell us what you want to capture. We’ll help shape the mission.</p>
+        <div class="closing-actions">
+          <a href={sitePath('/contact')} class="btn btn-primary btn-lg">
+            Plan a flight
+          </a>
+          <a href={sitePath('/faq')} class="text-link"
+            >Questions first? Read the FAQ <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .home-hero {
+    position: relative;
+    min-height: 760px;
+    overflow: hidden;
+    padding: clamp(2.75rem, 4.5vw, 4.5rem) 0 3.5rem;
+    isolation: isolate;
+  }
+
+  .home-hero::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 35%;
+    background: linear-gradient(transparent, var(--bg));
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .aurora {
+    position: absolute;
+    z-index: -3;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .aurora-one {
+    width: min(58vw, 850px);
+    height: min(48vw, 680px);
+    top: -18%;
+    right: -5%;
+    background: #4f7cff;
+    animation: auroraDrift 12s ease-in-out infinite alternate;
+  }
+
+  .aurora-two {
+    width: min(46vw, 650px);
+    height: min(40vw, 540px);
+    left: 5%;
+    bottom: -30%;
+    background: #8b5cf6;
+    animation: auroraDrift 15s 2s ease-in-out infinite alternate-reverse;
+  }
+
+  .flight-grid {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    opacity: 0.45;
+    background-image:
+      linear-gradient(var(--border-subtle) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+    background-size: 68px 68px;
+    mask-image: radial-gradient(
+      ellipse 75% 75% at 72% 35%,
+      #000 0%,
+      transparent 80%
+    );
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(470px, 0.9fr) minmax(520px, 1.1fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 4;
+  }
+
+  .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(4rem, 6.15vw, 6rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+  }
+
+  .title-line {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+
+  .title-gradient {
+    display: inline-block;
+    padding-right: 0.06em;
+    color: transparent;
+    background: linear-gradient(105deg, #68d8ff 0%, #7c8cff 48%, #b78cff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .hero-lead {
+    max-width: 34rem;
+    margin-top: 2rem;
+    color: var(--text-muted);
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.7;
+  }
+
+  .hero-actions,
+  .closing-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2.2rem;
+  }
+
+  .btn svg,
+  .arrow-link svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--ease-base);
+  }
+
+  .btn:hover svg,
+  .arrow-link:hover svg {
+    transform: translateX(4px);
+  }
+
+  .text-link,
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-weight: 650;
+  }
+
+  .text-link span {
+    color: var(--accent);
+  }
+
+  .trust-row {
+    display: flex;
+    gap: 1.35rem;
+    flex-wrap: wrap;
+    margin-top: 2.4rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+  }
+
+  .trust-row span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .trust-row span::before {
+    content: '✓';
+    color: #6ee7b7;
+    font-weight: 800;
+  }
+
+  .hero-world {
+    position: relative;
+    min-height: 620px;
+    isolation: isolate;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+  }
+
+  .hero-image-card {
+    position: absolute;
+    z-index: 2;
+    inset: 8% 2% 9% 5%;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: clamp(1.5rem, 3vw, 2.75rem);
+    background: var(--bg-secondary);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.28);
+    transform: rotateY(-4deg) rotateX(2deg);
+  }
+
+  .hero-image-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(4, 11, 25, 0.04) 34%,
+      rgba(4, 11, 25, 0.5) 72%,
+      rgba(4, 11, 25, 0.96) 100%
+    );
+    pointer-events: none;
+  }
+
+  .hero-image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% center;
+    transform: scale(1.08);
+    animation: slowZoom 16s ease-in-out infinite alternate;
+  }
+
+  .hero-image-card figcaption {
+    position: absolute;
+    z-index: 2;
+    right: 1.5rem;
+    bottom: 1.35rem;
+    left: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .image-location {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .orbit {
+    position: absolute;
+    z-index: 6;
+    border: 1px solid color-mix(in srgb, var(--accent) 44%, transparent);
+    border-radius: 50%;
+    transform: rotate(-20deg);
+    pointer-events: none;
+  }
+
+  .orbit-one {
+    width: 96%;
+    height: 50%;
+    top: 23%;
+    left: 0;
+  }
+
+  .orbit-two {
+    width: 72%;
+    height: 33%;
+    top: 32%;
+    left: 12%;
+    border-style: dashed;
+    animation: orbitPulse 5s ease-in-out infinite;
+  }
+
+  .drone-wrap {
+    position: absolute;
+    z-index: 20;
+    width: clamp(190px, 22vw, 285px);
+    top: -1%;
+    right: -2%;
+    filter: drop-shadow(0 28px 26px rgba(0, 0, 0, 0.42));
+    animation: droneFlight 5.5s ease-in-out infinite;
+  }
+
+  .hero-drone {
+    width: 100%;
+    overflow: visible;
+  }
+
+  .propellers ellipse {
+    fill: rgba(121, 170, 255, 0.24);
+    stroke: rgba(185, 214, 255, 0.82);
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: propellerBlur 0.18s linear infinite alternate;
+  }
+
+  .drone-arms path {
+    stroke: #a9b9d4;
+    stroke-width: 8;
+    stroke-linecap: round;
+  }
+
+  .drone-body {
+    fill: #162137;
+    stroke: #b9c9e2;
+    stroke-width: 2;
+  }
+
+  .drone-top {
+    fill: #263753;
+    stroke: #d4e1f7;
+    stroke-width: 1.5;
+  }
+
+  .drone-camera path {
+    fill: #111827;
+    stroke: #7184a2;
+    stroke-width: 1.5;
+  }
+
+  .drone-camera circle:first-of-type {
+    fill: #07101e;
+    stroke: #77bdf8;
+    stroke-width: 2;
+  }
+
+  .drone-camera circle:last-of-type {
+    fill: #dff7ff;
+  }
+
+  .status-light {
+    fill: #6ee7b7;
+    filter: drop-shadow(0 0 5px #6ee7b7);
+  }
+
+  .drone-scan-beam {
+    pointer-events: none;
+  }
+
+  .float-card {
+    position: absolute;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 1rem;
+    color: #f8fbff;
+    background: rgba(8, 17, 34, 0.72);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(18px) saturate(140%);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 650;
+  }
+
+  .float-card small {
+    display: block;
+    margin-bottom: 0.1rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.61rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .float-icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.65rem;
+    background: rgba(104, 216, 255, 0.14);
+    color: #68d8ff;
+  }
+
+  .float-icon svg {
+    width: 1.2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .flight-card {
+    left: -1%;
+    bottom: 19%;
+    animation: cardFloat 4.5s ease-in-out infinite;
+  }
+
+  .signal-strip {
+    overflow: hidden;
+    border-block: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg-secondary) 82%, transparent);
+    padding-block: 1rem;
+  }
+
+  .signal-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    will-change: transform;
+  }
+
+  .signal-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-around;
+    min-width: 100vw;
+    gap: 1.7rem;
+    padding-right: 1.7rem;
+  }
+
+  .signal-track i {
+    width: 0.34rem;
+    height: 0.34rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #68d8ff, #a878ff);
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+
+  .story-section,
+  .capability-section,
+  .work-section,
+  .stats-section,
+  .closing-section {
+    position: relative;
+    padding-block: clamp(5.5rem, 11vw, 10rem);
+  }
+
+  .story-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: clamp(4rem, 9vw, 8rem);
+  }
+
+  .story-visual {
+    position: relative;
+  }
+
+  .image-stack {
+    position: relative;
+    aspect-ratio: 16 / 9;
+  }
+
+  .stack-main,
+  .stack-small {
+    position: absolute;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .stack-main {
+    inset: 0;
+    border-radius: 2.2rem;
+  }
+
+  .stack-main::after,
+  .stack-small::after,
+  .work-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: inherit;
+  }
+
+  .stack-main img,
+  .stack-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .stack-main img {
+    object-fit: contain;
+    background: #050914;
+  }
+
+  .stack-small {
+    width: 34%;
+    height: 43%;
+    right: -4%;
+    bottom: 2%;
+    z-index: 3;
+    border-radius: 1.5rem;
+    transform: rotate(4deg);
+  }
+
+  .stack-small figcaption {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 0.65rem;
+    color: #fff;
+    background: rgba(4, 11, 25, 0.62);
+    backdrop-filter: blur(10px);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .data-chip {
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--bg-card) 84%, transparent);
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(18px);
+  }
+
+  .data-chip-one {
+    top: -2rem;
+    left: -2rem;
+    animation: cardFloat 4.8s ease-in-out infinite;
+  }
+
+  .data-chip strong {
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+
+  .data-chip span {
+    margin-top: 0.3rem;
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .focus-reticle {
+    position: absolute;
+    z-index: 2;
+    top: 42%;
+    left: 48%;
+    width: 5rem;
+    height: 5rem;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+  }
+
+  .focus-reticle::before,
+  .focus-reticle::after,
+  .focus-reticle span::before,
+  .focus-reticle span::after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.75);
+  }
+
+  .focus-reticle::before,
+  .focus-reticle::after {
+    top: 50%;
+    width: 1rem;
+    height: 1px;
+  }
+
+  .focus-reticle::before {
+    left: -0.5rem;
+  }
+  .focus-reticle::after {
+    right: -0.5rem;
+  }
+  .focus-reticle span::before,
+  .focus-reticle span::after {
+    left: 50%;
+    width: 1px;
+    height: 1rem;
+  }
+  .focus-reticle span::before {
+    top: -0.5rem;
+  }
+  .focus-reticle span::after {
+    bottom: -0.5rem;
+  }
+
+  .story-copy h2,
+  .section-intro h2,
+  .work-heading h2,
+  .stats-copy h2,
+  .closing-card h2 {
+    margin-top: 1.15rem;
+    font-size: clamp(2.5rem, 5vw, 4.8rem);
+    font-weight: 780;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
+
+  .story-copy h2 em {
+    color: transparent;
+    background: linear-gradient(105deg, #68d8ff, #aa7dff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-style: normal;
+  }
+
+  .story-copy > p,
+  .section-intro > p,
+  .closing-card > p {
+    margin-top: 1.7rem;
+    color: var(--text-muted);
+    font-size: 1.06rem;
+    line-height: 1.8;
+  }
+
+  .arrow-link {
+    margin-top: 2rem;
+    color: var(--accent);
+  }
+
+  .capability-section,
+  .stats-section {
+    background: var(--bg-secondary);
+  }
+
+  .capability-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+    background: radial-gradient(
+      circle at 82% 18%,
+      var(--accent-glow),
+      transparent 30%
+    );
+    pointer-events: none;
+  }
+
+  .section-intro {
+    position: relative;
+    max-width: 760px;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .section-intro h2,
+  .work-heading h2,
+  .stats-copy h2 {
+    font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+  }
+
+  .capability-list {
+    position: relative;
+    border-top: 1px solid var(--border);
+  }
+
+  .capability-row {
+    display: grid;
+    grid-template-columns: 0.35fr 1.3fr 1.65fr 0.85fr auto;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    transition:
+      padding var(--ease-base),
+      background var(--ease-base);
+  }
+
+  .capability-row:hover {
+    padding-inline: 1.2rem;
+    background: color-mix(in srgb, var(--bg-card) 65%, transparent);
+  }
+
+  .cap-number,
+  .cap-meta {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cap-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.7rem);
+    font-weight: 700;
+  }
+
+  .cap-copy {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .cap-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--accent);
+    transition:
+      transform var(--ease-base),
+      background var(--ease-base);
+  }
+
+  .capability-row:hover .cap-arrow {
+    transform: rotate(45deg);
+    background: var(--accent-subtle);
+  }
+
+  .work-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    grid-template-rows: repeat(2, minmax(260px, 1fr));
+    gap: 1.25rem;
+    min-height: 720px;
+  }
+
+  .work-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.6rem;
+    background: var(--bg-secondary);
+  }
+
+  .work-card-large {
+    grid-row: 1 / 3;
+  }
+
+  .work-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0, 1);
+  }
+
+  .work-card:last-child img {
+    object-position: center 28%;
+  }
+
+  .work-card:hover img {
+    transform: scale(1.055);
+  }
+
+  .work-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 35%,
+      rgba(3, 8, 18, 0.86) 100%
+    );
+  }
+
+  .work-info {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+  }
+
+  .work-info small {
+    margin-bottom: 0.35rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .work-info strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+  }
+
+  .work-open {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 2.7rem;
+    height: 2.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    color: #fff;
+    background: rgba(3, 8, 18, 0.35);
+    backdrop-filter: blur(12px);
+    transition: transform var(--ease-base);
+  }
+
+  .work-card:hover .work-open {
+    transform: rotate(45deg);
+  }
+
+  .stats-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(3rem, 8vw, 7rem);
+    align-items: end;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 2.2rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat strong {
+    color: transparent;
+    background: linear-gradient(120deg, #68d8ff, #a878ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .stat span {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .closing-section {
+    overflow: hidden;
+  }
+
+  .closing-card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(3rem, 8vw, 7rem);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: clamp(2rem, 4vw, 3.5rem);
+    color: #fff;
+    background: #081224;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.24);
+  }
+
+  .closing-card h2 {
+    position: relative;
+    max-width: 800px;
+    color: #fff;
+  }
+
+  .closing-card > p {
+    position: relative;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .closing-card .section-kicker,
+  .closing-actions {
+    position: relative;
+  }
+
+  .closing-glow {
+    position: absolute;
+    width: 60%;
+    height: 180%;
+    top: -50%;
+    right: -10%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(95, 122, 255, 0.42),
+      rgba(136, 81, 220, 0.14) 45%,
+      transparent 70%
+    );
+    filter: blur(20px);
+  }
+
+  .closing-path {
+    position: absolute;
+    inset: auto -5% 0 38%;
+    height: 85%;
+    opacity: 0.28;
+  }
+
+  .closing-path svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .closing-path path {
+    fill: none;
+    stroke: #83dfff;
+    stroke-width: 1.5;
+    stroke-dasharray: 7 9;
+    animation: dashFlight 20s linear infinite;
+  }
+
+  .closing-actions .text-link {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  @keyframes auroraDrift {
+    to {
+      transform: translate3d(-6%, 8%, 0) scale(1.08);
+    }
+  }
+
+  @keyframes slowZoom {
+    to {
+      transform: scale(1.14) translate3d(-1%, -1%, 0);
+    }
+  }
+
+  @keyframes droneFlight {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(-1deg);
+    }
+    45% {
+      transform: translate3d(-12px, -18px, 0) rotate(2deg);
+    }
+    70% {
+      transform: translate3d(5px, -10px, 0) rotate(0deg);
+    }
+  }
+
+  @keyframes propellerBlur {
+    to {
+      transform: scaleX(0.18);
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes orbitPulse {
+    50% {
+      opacity: 0.35;
+      transform: rotate(-16deg) scale(1.04);
+    }
+  }
+
+  @keyframes cardFloat {
+    50% {
+      transform: translateY(-9px);
+    }
+  }
+
+  @keyframes dashFlight {
+    to {
+      stroke-dashoffset: -320;
+    }
+  }
+
+  @media (max-width: 1050px) {
+    .home-hero {
+      min-height: auto;
+    }
+
+    .hero-layout {
+      grid-template-columns: 1fr;
+      max-width: 860px;
+    }
+
+    .hero-copy {
+      max-width: 700px;
+    }
+
+    .hero-world {
+      min-height: 570px;
+    }
+
+    .story-layout {
+      gap: 4rem;
+    }
+
+    .capability-row {
+      grid-template-columns: 0.25fr 1.1fr 1.6fr auto;
+    }
+
+    .cap-meta {
+      display: none;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .home-hero {
+      padding-top: 4rem;
+    }
+
+    .hero-world {
+      min-height: 490px;
+    }
+
+    .drone-wrap {
+      right: -3%;
+      width: 220px;
+    }
+
+    .story-layout,
+    .stats-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .story-copy {
+      max-width: 650px;
+    }
+
+    .capability-row {
+      grid-template-columns: auto 1fr auto;
+      gap: 1rem;
+    }
+
+    .cap-copy {
+      display: none;
+    }
+
+    .work-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: 420px 300px 360px;
+      min-height: 0;
+    }
+
+    .work-card-large {
+      grid-row: auto;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .home-hero {
+      min-height: auto;
+      padding: 3.5rem 0 5.5rem;
+    }
+
+    .hero-layout {
+      gap: 2.5rem;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(3rem, 14vw, 4.4rem);
+    }
+
+    .hero-actions {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .hero-world {
+      min-height: 390px;
+      margin-inline: -0.3rem;
+    }
+
+    .hero-image-card {
+      inset: 8% 0 7%;
+    }
+
+    .hero-image-card figcaption span:last-child,
+    .flight-card {
+      display: none;
+    }
+
+    .drone-wrap {
+      top: 0;
+      right: -8%;
+      width: 175px;
+    }
+
+    .trust-row {
+      gap: 0.7rem 1rem;
+    }
+
+    .story-section,
+    .capability-section,
+    .work-section,
+    .stats-section,
+    .closing-section {
+      padding-block: 5rem;
+    }
+
+    .stack-main {
+      inset: 0;
+    }
+
+    .stack-small {
+      right: -2%;
+      width: 38%;
+      height: 42%;
+    }
+
+    .focus-reticle {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+
+    .cap-number {
+      display: none;
+    }
+
+    .capability-row {
+      grid-template-columns: 1fr auto;
+    }
+
+    .capability-row:hover {
+      padding-inline: 0;
+    }
+
+    .work-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .work-grid {
+      grid-template-rows: repeat(3, 320px);
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .stat {
+      padding: 1.4rem 1rem;
+    }
+
+    .closing-card {
+      padding: 3rem 1.5rem;
+    }
+
+    .closing-actions {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>
+
+<script>
+  function initHeroDepth(): void {
+    const world = document.querySelector<HTMLElement>('[data-hero-world]');
+    if (!world || world.dataset.depthInit) return;
+    world.dataset.depthInit = 'true';
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (reduceMotion || !window.matchMedia('(pointer: fine)').matches) return;
+
+    world.addEventListener('pointermove', (event) => {
+      const rect = world.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      world.style.transform = `rotateX(${y * -2.5}deg) rotateY(${x * 3.5}deg)`;
+    });
+
+    world.addEventListener('pointerleave', () => {
+      world.style.transform = '';
+    });
+  }
+
+  function initSignalLoop(): void {
+    const track = document.querySelector<HTMLElement>('[data-signal-track]');
+    if (!track || track.dataset.loopInit) return;
+    track.dataset.loopInit = 'true';
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let offset = 0;
+    let lastTime = performance.now();
+    const pixelsPerSecond = 34;
+
+    function moveSignal(now: number): void {
+      if (!track?.isConnected) return;
+
+      const elapsed = Math.min(now - lastTime, 50);
+      lastTime = now;
+      offset += (elapsed / 1000) * pixelsPerSecond;
+
+      const firstGroup = track.firstElementChild as HTMLElement | null;
+      if (firstGroup) {
+        const groupWidth = firstGroup.getBoundingClientRect().width;
+        if (offset >= groupWidth) {
+          offset -= groupWidth;
+          track.append(firstGroup);
+        }
+      }
+
+      track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+      requestAnimationFrame(moveSignal);
+    }
+
+    requestAnimationFrame(moveSignal);
+  }
+
+  initHeroDepth();
+  initSignalLoop();
+  document.addEventListener('astro:page-load', initHeroDepth);
+  document.addEventListener('astro:page-load', initSignalLoop);
+</script>

@@ -1,0 +1,738 @@
+---
+interface Props {
+  videoUrl: string;
+  posterUrl: string;
+  fallbackUrl: string;
+}
+
+const { videoUrl, posterUrl, fallbackUrl } = Astro.props;
+---
+
+<div class="viewer-360" data-video-360>
+  <div
+    class="viewer-360-stage"
+    data-stage
+    tabindex="0"
+    role="application"
+    aria-label="Interactive 360 degree video. Drag or use the arrow keys to look around."
+  >
+    <video
+      data-video
+      src={videoUrl}
+      poster={posterUrl}
+      preload="metadata"
+      playsinline
+      loop
+      crossorigin="anonymous"></video>
+
+    <img
+      class="viewer-360-poster"
+      data-poster
+      src={posterUrl}
+      alt="360 degree drone video preview"
+      loading="eager"
+      decoding="async"
+    />
+
+    <button class="viewer-360-start" type="button" data-start>
+      <span class="viewer-360-start-icon" aria-hidden="true">▶</span>
+      <span>
+        <strong>Watch in 360°</strong>
+        <small>Drag, swipe, or move your phone to look around</small>
+      </span>
+    </button>
+
+    <div class="viewer-360-hint" aria-hidden="true">
+      <span>↔</span> Drag to look around
+    </div>
+
+    <div class="viewer-360-status" data-status role="status" aria-live="polite">
+    </div>
+  </div>
+
+  <div class="viewer-360-controls" aria-label="360 video controls">
+    <button type="button" data-play aria-label="Play video" title="Play video">
+      <span data-play-icon aria-hidden="true">▶</span>
+    </button>
+
+    <span class="viewer-360-time" data-current-time>0:00</span>
+    <input
+      data-progress
+      class="viewer-360-progress"
+      type="range"
+      min="0"
+      max="1000"
+      value="0"
+      aria-label="Video progress"
+    />
+    <span class="viewer-360-time" data-duration>0:00</span>
+
+    <button
+      type="button"
+      data-motion
+      aria-label="Use phone motion"
+      title="Use phone motion"
+    >
+      <span aria-hidden="true">◎</span>
+      <span class="control-label">Motion</span>
+    </button>
+
+    <button
+      type="button"
+      data-reset
+      aria-label="Reset viewing direction"
+      title="Reset viewing direction"
+    >
+      <span aria-hidden="true">↺</span>
+    </button>
+
+    <button
+      type="button"
+      data-fullscreen
+      aria-label="Enter fullscreen"
+      title="Enter fullscreen"
+    >
+      <span aria-hidden="true">⛶</span>
+    </button>
+  </div>
+
+  <p class="viewer-360-fallback">
+    Having trouble with the interactive player?
+    <a href={fallbackUrl} target="_blank" rel="noopener noreferrer">
+      Watch on YouTube
+    </a>
+  </p>
+</div>
+
+<script>
+  import {
+    Euler,
+    MathUtils,
+    Mesh,
+    MeshBasicMaterial,
+    PerspectiveCamera,
+    Quaternion,
+    Scene,
+    SphereGeometry,
+    SRGBColorSpace,
+    Vector3,
+    VideoTexture,
+    WebGLRenderer,
+  } from 'three';
+
+  type OrientationPermissionEvent = typeof DeviceOrientationEvent & {
+    requestPermission?: () => Promise<'granted' | 'denied'>;
+  };
+
+  const cleanupMap = new WeakMap<HTMLElement, () => void>();
+
+  function formatTime(seconds: number): string {
+    if (!Number.isFinite(seconds)) return '0:00';
+    const minutes = Math.floor(seconds / 60);
+    const remainder = Math.floor(seconds % 60)
+      .toString()
+      .padStart(2, '0');
+    return `${minutes}:${remainder}`;
+  }
+
+  function initViewer(root: HTMLElement): void {
+    if (root.dataset.initialized) return;
+    root.dataset.initialized = 'true';
+
+    const stage = root.querySelector<HTMLElement>('[data-stage]');
+    const video = root.querySelector<HTMLVideoElement>('[data-video]');
+    const poster = root.querySelector<HTMLElement>('[data-poster]');
+    const startButton = root.querySelector<HTMLButtonElement>('[data-start]');
+    const playButton = root.querySelector<HTMLButtonElement>('[data-play]');
+    const playIcon = root.querySelector<HTMLElement>('[data-play-icon]');
+    const progress = root.querySelector<HTMLInputElement>('[data-progress]');
+    const currentTime = root.querySelector<HTMLElement>('[data-current-time]');
+    const duration = root.querySelector<HTMLElement>('[data-duration]');
+    const motionButton = root.querySelector<HTMLButtonElement>('[data-motion]');
+    const resetButton = root.querySelector<HTMLButtonElement>('[data-reset]');
+    const fullscreenButton =
+      root.querySelector<HTMLButtonElement>('[data-fullscreen]');
+    const status = root.querySelector<HTMLElement>('[data-status]');
+
+    if (
+      !stage ||
+      !video ||
+      !poster ||
+      !startButton ||
+      !playButton ||
+      !playIcon ||
+      !progress ||
+      !currentTime ||
+      !duration ||
+      !motionButton ||
+      !resetButton ||
+      !fullscreenButton ||
+      !status
+    )
+      return;
+
+    const abortController = new AbortController();
+    const { signal } = abortController;
+    let renderer: WebGLRenderer;
+    let texture: VideoTexture;
+    let geometry: SphereGeometry;
+    let material: MeshBasicMaterial;
+
+    const camera = new PerspectiveCamera(72, 16 / 9, 0.1, 100);
+    const scene = new Scene();
+    const target = new Vector3();
+    const orientationEuler = new Euler();
+    const orientationQuaternion = new Quaternion();
+    const screenQuaternion = new Quaternion();
+    const screenAxis = new Vector3(0, 0, 1);
+    const deviceCorrection = new Quaternion(
+      -Math.sqrt(0.5),
+      0,
+      0,
+      Math.sqrt(0.5)
+    );
+
+    let longitude = 0;
+    let latitude = 0;
+    let pointerLongitude = 0;
+    let pointerLatitude = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    let dragging = false;
+    let motionEnabled = false;
+
+    try {
+      geometry = new SphereGeometry(10, 64, 40);
+      geometry.scale(-1, 1, 1);
+      texture = new VideoTexture(video);
+      texture.colorSpace = SRGBColorSpace;
+      material = new MeshBasicMaterial({ map: texture });
+      scene.add(new Mesh(geometry, material));
+
+      renderer = new WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.outputColorSpace = SRGBColorSpace;
+      stage.prepend(renderer.domElement);
+    } catch {
+      status.textContent =
+        'This browser could not start the 360 viewer. Please use the YouTube link below.';
+      root.classList.add('viewer-error');
+      return;
+    }
+
+    const updateSize = (): void => {
+      const width = stage.clientWidth;
+      const height = stage.clientHeight;
+      if (!width || !height) return;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height, false);
+    };
+
+    const render = (): void => {
+      if (!motionEnabled) {
+        latitude = MathUtils.clamp(latitude, -85, 85);
+        const phi = MathUtils.degToRad(90 - latitude);
+        const theta = MathUtils.degToRad(longitude);
+        target.set(
+          Math.sin(phi) * Math.cos(theta),
+          Math.cos(phi),
+          Math.sin(phi) * Math.sin(theta)
+        );
+        camera.lookAt(target);
+      }
+      renderer.render(scene, camera);
+    };
+
+    const setPlayingState = (): void => {
+      const playing = !video.paused;
+      playIcon.textContent = playing ? '❚❚' : '▶';
+      playButton.setAttribute(
+        'aria-label',
+        playing ? 'Pause video' : 'Play video'
+      );
+    };
+
+    const updateDuration = (): void => {
+      duration.textContent = formatTime(video.duration);
+    };
+
+    const startPlayback = async (): Promise<void> => {
+      status.textContent = 'Loading 360° video…';
+      try {
+        await video.play();
+        root.classList.add('viewer-started');
+        poster.setAttribute('aria-hidden', 'true');
+        status.textContent = '';
+        setPlayingState();
+        stage.focus({ preventScroll: true });
+      } catch {
+        status.textContent =
+          'The 360° video could not be played here. Please use the YouTube link below.';
+        root.classList.add('viewer-error');
+      }
+    };
+
+    const updateOrientation = (event: DeviceOrientationEvent): void => {
+      if (!motionEnabled || event.alpha === null) return;
+      const alpha = MathUtils.degToRad(event.alpha ?? 0);
+      const beta = MathUtils.degToRad(event.beta ?? 0);
+      const gamma = MathUtils.degToRad(event.gamma ?? 0);
+      const screenAngle = MathUtils.degToRad(
+        window.screen.orientation?.angle ?? 0
+      );
+
+      orientationEuler.set(beta, alpha, -gamma, 'YXZ');
+      orientationQuaternion.setFromEuler(orientationEuler);
+      orientationQuaternion.multiply(deviceCorrection);
+      orientationQuaternion.multiply(
+        screenQuaternion.setFromAxisAngle(screenAxis, -screenAngle)
+      );
+      camera.quaternion.copy(orientationQuaternion);
+    };
+
+    const disableMotion = (): void => {
+      motionEnabled = false;
+      motionButton.classList.remove('active');
+      motionButton.setAttribute('aria-pressed', 'false');
+      window.removeEventListener('deviceorientation', updateOrientation);
+    };
+
+    const enableMotion = async (): Promise<void> => {
+      if (motionEnabled) {
+        disableMotion();
+        return;
+      }
+
+      const OrientationEvent =
+        DeviceOrientationEvent as OrientationPermissionEvent;
+      try {
+        if (typeof OrientationEvent.requestPermission === 'function') {
+          const permission = await OrientationEvent.requestPermission();
+          if (permission !== 'granted') {
+            status.textContent =
+              'Motion access was not enabled. You can still drag to look around.';
+            return;
+          }
+        }
+        motionEnabled = true;
+        motionButton.classList.add('active');
+        motionButton.setAttribute('aria-pressed', 'true');
+        window.addEventListener('deviceorientation', updateOrientation, {
+          passive: true,
+        });
+        status.textContent = 'Phone motion enabled.';
+      } catch {
+        status.textContent =
+          'Motion control is unavailable. You can still drag to look around.';
+      }
+    };
+
+    const resizeObserver = new ResizeObserver(updateSize);
+    resizeObserver.observe(stage);
+    updateSize();
+    renderer.setAnimationLoop(render);
+
+    if (!('DeviceOrientationEvent' in window)) {
+      motionButton.hidden = true;
+    }
+
+    startButton.addEventListener('click', startPlayback, { signal });
+    playButton.addEventListener(
+      'click',
+      () => (video.paused ? startPlayback() : video.pause()),
+      { signal }
+    );
+    video.addEventListener('play', setPlayingState, { signal });
+    video.addEventListener('pause', setPlayingState, { signal });
+    video.addEventListener('loadedmetadata', updateDuration, { signal });
+    video.addEventListener('durationchange', updateDuration, { signal });
+    video.addEventListener(
+      'timeupdate',
+      () => {
+        currentTime.textContent = formatTime(video.currentTime);
+        progress.value = video.duration
+          ? String(Math.round((video.currentTime / video.duration) * 1000))
+          : '0';
+      },
+      { signal }
+    );
+    video.addEventListener(
+      'error',
+      () => {
+        status.textContent =
+          'The direct 360° video is unavailable. Please use the YouTube link below.';
+        root.classList.add('viewer-error');
+      },
+      { signal }
+    );
+    progress.addEventListener(
+      'input',
+      () => {
+        if (video.duration) {
+          video.currentTime = (Number(progress.value) / 1000) * video.duration;
+        }
+      },
+      { signal }
+    );
+    motionButton.addEventListener('click', enableMotion, { signal });
+    resetButton.addEventListener(
+      'click',
+      () => {
+        disableMotion();
+        longitude = 0;
+        latitude = 0;
+        camera.fov = 72;
+        camera.updateProjectionMatrix();
+        status.textContent = 'View reset.';
+      },
+      { signal }
+    );
+    fullscreenButton.addEventListener(
+      'click',
+      async () => {
+        if (document.fullscreenElement) {
+          await document.exitFullscreen();
+        } else {
+          await root.requestFullscreen();
+        }
+      },
+      { signal }
+    );
+    document.addEventListener(
+      'fullscreenchange',
+      () => {
+        const fullscreen = document.fullscreenElement === root;
+        fullscreenButton.setAttribute(
+          'aria-label',
+          fullscreen ? 'Exit fullscreen' : 'Enter fullscreen'
+        );
+        updateSize();
+      },
+      { signal }
+    );
+
+    stage.addEventListener(
+      'pointerdown',
+      (event) => {
+        if (!root.classList.contains('viewer-started')) return;
+        disableMotion();
+        dragging = true;
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        pointerLongitude = longitude;
+        pointerLatitude = latitude;
+        stage.setPointerCapture(event.pointerId);
+        stage.classList.add('dragging');
+      },
+      { signal }
+    );
+    stage.addEventListener(
+      'pointermove',
+      (event) => {
+        if (!dragging) return;
+        longitude = (pointerX - event.clientX) * 0.12 + pointerLongitude;
+        latitude = (event.clientY - pointerY) * 0.12 + pointerLatitude;
+      },
+      { signal }
+    );
+    stage.addEventListener(
+      'pointerup',
+      (event) => {
+        dragging = false;
+        stage.releasePointerCapture(event.pointerId);
+        stage.classList.remove('dragging');
+      },
+      { signal }
+    );
+    stage.addEventListener(
+      'wheel',
+      (event) => {
+        event.preventDefault();
+        camera.fov = MathUtils.clamp(camera.fov + event.deltaY * 0.04, 35, 90);
+        camera.updateProjectionMatrix();
+      },
+      { passive: false, signal }
+    );
+    stage.addEventListener(
+      'keydown',
+      (event) => {
+        const movement: Record<string, () => void> = {
+          ArrowLeft: () => (longitude -= 4),
+          ArrowRight: () => (longitude += 4),
+          ArrowUp: () => (latitude += 4),
+          ArrowDown: () => (latitude -= 4),
+        };
+        const move = movement[event.key];
+        if (move) {
+          event.preventDefault();
+          disableMotion();
+          move();
+        }
+      },
+      { signal }
+    );
+
+    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) updateDuration();
+
+    cleanupMap.set(root, () => {
+      abortController.abort();
+      disableMotion();
+      resizeObserver.disconnect();
+      renderer.setAnimationLoop(null);
+      texture.dispose();
+      material.dispose();
+      geometry.dispose();
+      renderer.dispose();
+      video.pause();
+      cleanupMap.delete(root);
+    });
+  }
+
+  function initAllViewers(): void {
+    document
+      .querySelectorAll<HTMLElement>('[data-video-360]')
+      .forEach(initViewer);
+  }
+
+  initAllViewers();
+  document.addEventListener('astro:page-load', initAllViewers);
+  document.addEventListener('astro:before-swap', () => {
+    document
+      .querySelectorAll<HTMLElement>('[data-video-360]')
+      .forEach((root) => cleanupMap.get(root)?.());
+  });
+</script>
+
+<style>
+  .viewer-360 {
+    overflow: hidden;
+    border: 2px solid var(--border);
+    border-radius: var(--r-xl);
+    background: #020617;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .viewer-360-stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #020617;
+    cursor: grab;
+    touch-action: none;
+    outline: none;
+  }
+
+  .viewer-360-stage:focus-visible {
+    box-shadow: inset 0 0 0 3px var(--accent);
+  }
+
+  .viewer-360-stage.dragging {
+    cursor: grabbing;
+  }
+
+  .viewer-360-stage :global(canvas),
+  .viewer-360-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .viewer-360-stage :global(canvas) {
+    z-index: 1;
+  }
+
+  .viewer-360-poster {
+    z-index: 2;
+    object-fit: cover;
+    filter: brightness(0.58) saturate(0.9);
+    transition: opacity var(--ease-slow);
+  }
+
+  .viewer-360-start {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-4);
+    padding: var(--sp-6);
+    color: #fff;
+    text-align: left;
+    transition: opacity var(--ease-base);
+  }
+
+  .viewer-360-start-icon {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    flex: 0 0 auto;
+    padding-left: 0.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 78%, transparent);
+    box-shadow: 0 0 36px var(--accent-glow);
+    font-size: 1.4rem;
+    transition: transform var(--ease-spring);
+  }
+
+  .viewer-360-start:hover .viewer-360-start-icon {
+    transform: scale(1.08);
+  }
+
+  .viewer-360-start strong,
+  .viewer-360-start small {
+    display: block;
+  }
+
+  .viewer-360-start strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+  }
+
+  .viewer-360-start small {
+    margin-top: 0.25rem;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .viewer-started .viewer-360-poster,
+  .viewer-started .viewer-360-start {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .viewer-360-hint {
+    position: absolute;
+    z-index: 2;
+    top: var(--sp-4);
+    left: var(--sp-4);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-4);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--r-full);
+    background: rgba(2, 6, 23, 0.7);
+    color: #fff;
+    font-size: var(--text-xs);
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity var(--ease-base),
+      transform var(--ease-base);
+    pointer-events: none;
+  }
+
+  .viewer-started .viewer-360-hint {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .viewer-360-status {
+    position: absolute;
+    z-index: 4;
+    right: var(--sp-4);
+    bottom: var(--sp-4);
+    max-width: min(28rem, calc(100% - 2rem));
+    color: #fff;
+    font-size: var(--text-xs);
+    text-align: right;
+    pointer-events: none;
+  }
+
+  .viewer-error .viewer-360-status {
+    padding: var(--sp-3) var(--sp-4);
+    border-radius: var(--r-md);
+    background: rgba(127, 29, 29, 0.88);
+  }
+
+  .viewer-360-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    background: #0b1222;
+  }
+
+  .viewer-360-controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+    min-width: 2.25rem;
+    height: 2.25rem;
+    padding-inline: var(--sp-2);
+    border-radius: var(--r-full);
+    color: rgba(255, 255, 255, 0.82);
+    transition:
+      color var(--ease-fast),
+      background var(--ease-fast);
+  }
+
+  .viewer-360-controls button:hover,
+  .viewer-360-controls button.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .viewer-360-time {
+    min-width: 2.25rem;
+    color: rgba(255, 255, 255, 0.65);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xs);
+  }
+
+  .viewer-360-progress {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .viewer-360-fallback {
+    max-width: none;
+    padding: var(--sp-2) var(--sp-4) var(--sp-3);
+    color: rgba(255, 255, 255, 0.58);
+    background: #0b1222;
+    font-size: var(--text-xs);
+    text-align: center;
+  }
+
+  .viewer-360-fallback a {
+    color: #7dd3fc;
+    font-weight: 700;
+  }
+
+  @media (max-width: 640px) {
+    .viewer-360-start {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .viewer-360-start-icon {
+      width: 3.75rem;
+      height: 3.75rem;
+    }
+
+    .viewer-360-start small,
+    .viewer-360-time,
+    .control-label {
+      display: none;
+    }
+
+    .viewer-360-controls {
+      gap: var(--sp-2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .viewer-360-poster,
+    .viewer-360-start,
+    .viewer-360-hint {
+      transition: none;
+    }
+  }
+</style>

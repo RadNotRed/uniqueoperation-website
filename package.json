@@ -1,0 +1,31 @@
+{
+  "name": "uniqueoperation-website",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "bun run scripts/build-search-index.ts && astro dev",
+    "build": "bun run scripts/build-search-index.ts && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "prepare": "husky",
+    "lint": "prettier --check ."
+  },
+  "dependencies": {
+    "astro": "^6.4.7",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "@types/three": "^0.185.4",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.0.7",
+    "prettier": "^3.8.4",
+    "prettier-plugin-astro": "^0.14.1"
+  },
+  "lint-staged": {
+    "*.{js,ts,astro,json,css,md}": "prettier --write"
+  }
+}

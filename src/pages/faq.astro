@@ -1,0 +1,225 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import FAQItem from '../components/FAQItem.astro';
+import { sitePath } from '../utils/sitePath';
+
+const faqs = [
+  {
+    q: 'What is Unique Operation?',
+    a: '"Unique Operation" or "U-Op" is a drone-related services and media agency based in Long Island, NY. We provide a wide range of services from standard drone operation to GoPro video capture, with an emphasis on unique, complex, or restricted-environment scenarios.',
+  },
+  {
+    q: 'What areas do you currently serve?',
+    a: 'We currently serve the civilian sector of Long Island, NY. Please contact us if you are interested in services for public safety operations or if you are located outside our standard service area.',
+  },
+  {
+    q: 'Do you have a FAA Part 107 Remote Pilot Certificate?',
+    a: 'Yes. All of our drone operations are conducted in compliance with FAA Part 107 regulations, including proper airspace authorizations, waivers, and coordination with controlling agencies when required.',
+  },
+  {
+    q: 'Do you follow FAA regulations?',
+    a: 'Absolutely. We operate within all FAA rules and regulations. We comply with the National Airspace System (NAS), apply the Aeronautical Decision Making (ADM) process, use IMSAFE checklists before every flight, and perform thorough preflight checklists on all equipment.',
+  },
+  {
+    q: 'What equipment do you use?',
+    a: 'We operate a fleet of DJI drones equipped for standard 4K video, 360° capture, and FPV flight. We also use GoPro action cameras including 360° models for scenarios where drone flight is not possible or permitted.',
+  },
+  {
+    q: 'What is your experience level?',
+    a: 'We have over 25 years of technical experience across multiple industries and fields, combined with specialized drone training and FAA certification. We bring that diverse background to every project.',
+  },
+  {
+    q: 'Can you fly in restricted airspace?',
+    a: 'In many cases yes, through proper FAA authorization. We work with the Automated LAANC system, apply for special waivers when needed, and coordinate directly with controlling agencies. Contact us to discuss your specific location.',
+  },
+  {
+    q: 'Do you perform indoor drone flights?',
+    a: 'Yes. We have experience flying drones indoors in complex environments such as rock climbing gyms, warehouses, event halls, and industrial spaces. Indoor flights have different regulatory considerations and we address them appropriately.',
+  },
+  {
+    q: 'What is 360° drone video?',
+    a: '360° drone video is recorded using a specialized camera system mounted on the drone that captures the full spherical scene. When viewed on YouTube, you can click and drag (desktop) or use gyroscope control (mobile) to look in any direction while the video plays. This creates an immersive, interactive experience.',
+  },
+  {
+    q: 'Can you post-produce the 360° video into standard 4K?',
+    a: 'Yes. We can process the 360° raw footage into a standard flat 4K video with professional color grading and editing effects, giving you both an immersive 360° version and a traditional high-quality video.',
+  },
+  {
+    q: 'What is photogrammetry?',
+    a: 'Photogrammetry is the process of using overlapping aerial photographs to construct precise 2D maps or 3D models of a site. We offer both standard and 360° photogrammetric capture for mapping, surveys, inspections, and site analysis.',
+  },
+  {
+    q: 'Can you capture in bad weather or at night?',
+    a: 'Day and night operations are part of our service offerings. Night flights require specific FAA authorization (waiver or LAANC) which we obtain as needed. Flights in rain, high winds, or other hazardous conditions are not performed for safety and equipment reasons.',
+  },
+  {
+    q: 'What if my location or scenario is unusual?',
+    a: 'That is what we specialize in. We fly in locations inaccessible by land or sea, complex indoor environments, and restricted airspace. Contact us to explain your scenario.',
+  },
+  {
+    q: 'How do I get a quote?',
+    a: 'Fill out our form on the Contact page. Provide details about your project, including the location, type of footage you need, timeline, and special considerations. We will respond with a quote.',
+  },
+  {
+    q: 'What are your payment terms?',
+    a: 'Payment terms are discussed and agreed upon before each project commences. For larger or multi-day projects a deposit may be required. Contact us for specific terms related to your project.',
+  },
+];
+
+const categories = [
+  {
+    label: 'About Us',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>`,
+    items: faqs.slice(0, 2),
+  },
+  {
+    label: 'Regulations & Certification',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    items: faqs.slice(2, 7),
+  },
+  {
+    label: 'Technology & Capabilities',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`,
+    items: faqs.slice(7, 12),
+  },
+  {
+    label: 'Working With Us',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    items: faqs.slice(12),
+  },
+];
+---
+
+<Layout
+  title="FAQ"
+  description="Get answers to frequently asked questions about Unique Operation, including FAA regulations, drone capabilities, 360° video, photogrammetry, and booking."
+>
+  <Hero
+    badge="Got Questions?"
+    title="Frequently Asked <span style='color:var(--accent)'>Questions</span>"
+    subtitle="Everything you need to know about Unique Operation, our services, FAA regulations, and how we work."
+    compact={true}
+  />
+
+  <section class="section">
+    <div class="container faq-container">
+      {
+        categories.map((cat, ci) => (
+          <div class="faq-category">
+            <div class="cat-header">
+              <span class="cat-icon" set:html={cat.icon} aria-hidden="true" />
+              <h2 class="cat-title">{cat.label}</h2>
+            </div>
+
+            <div class="faq-list" role="list">
+              {cat.items.map((item, i) => (
+                <FAQItem
+                  question={item.q}
+                  answer={item.a}
+                  open={ci === 0 && i === 0}
+                />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+
+      <div class="faq-cta">
+        <p>Still have questions?</p>
+        <a href={sitePath('/contact')} class="btn btn-primary">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="22" y1="2" x2="11" y2="13"></line><polygon
+              points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          Contact Us Directly
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .faq-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-12);
+    max-width: 800px;
+    margin-inline: auto;
+  }
+
+  .faq-category {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--r-md);
+    background: var(--accent-subtle);
+    color: var(--accent);
+    flex-shrink: 0;
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+
+  .cat-icon svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .cat-title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .faq-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+    padding: var(--sp-6) var(--sp-8);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    margin-top: var(--sp-4);
+  }
+
+  .faq-cta p {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--text);
+    max-width: 100%;
+  }
+</style>

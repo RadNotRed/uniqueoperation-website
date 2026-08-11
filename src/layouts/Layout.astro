@@ -1,0 +1,127 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import { sitePath } from '../utils/sitePath';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description = 'FAA-certified drone videography, 360° aerial video, GoPro action cameras, and inspection services on Long Island, NY from Unique Operation.',
+  ogImage = '/images/og-default.jpg',
+} = Astro.props;
+
+const canonicalURL = new URL(
+  Astro.url.pathname,
+  Astro.site ?? 'https://www.uniqueoperation.com'
+);
+const fullTitle =
+  title === 'Home'
+    ? 'Unique Operation | FAA Drone & Aerial Videography'
+    : `${title} | Unique Operation`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="color-scheme" content="light dark" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="Unique Operation" />
+
+    <link rel="icon" type="image/svg+xml" href={sitePath('/favicon.svg')} />
+    <link rel="icon" type="image/png" href={sitePath('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={sitePath('/favicon.svg')} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <ClientRouter />
+
+    <script is:inline>
+      (function () {
+        try {
+          var match = document.cookie.match(
+            new RegExp('(^| )uop-theme=([^;]+)')
+          );
+          var saved = match ? match[2] : localStorage.getItem('uop-theme');
+          var prefersDark = window.matchMedia(
+            '(prefers-color-scheme: dark)'
+          ).matches;
+          var theme = saved || (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+
+  <body>
+    <Header transition:persist="header" />
+
+    <main id="main-content" transition:animate="fade">
+      <slot />
+    </main>
+
+    <Footer transition:persist="footer" />
+
+    <script>
+      function initAnimations(): void {
+        document.documentElement.classList.add('reveal-ready');
+        const els = document.querySelectorAll<HTMLElement>(
+          '.fade-up:not(.visible)'
+        );
+        if (!els.length) return;
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                observer.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        els.forEach((el) => observer.observe(el));
+      }
+
+      function applyTheme(): void {
+        try {
+          const match = document.cookie.match(
+            new RegExp('(^| )uop-theme=([^;]+)')
+          );
+          const saved = match ? match[2] : localStorage.getItem('uop-theme');
+          const prefersDark = window.matchMedia(
+            '(prefers-color-scheme: dark)'
+          ).matches;
+          const theme = saved || (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (_) {}
+      }
+
+      initAnimations();
+
+      document.addEventListener('astro:after-swap', applyTheme);
+      document.addEventListener('astro:page-load', initAnimations);
+    </script>
+  </body>
+</html>
