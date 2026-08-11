@@ -18,9 +18,9 @@ const { videoUrl, posterUrl, fallbackUrl } = Astro.props;
   >
     <video
       data-video
-      src={videoUrl}
+      data-src={videoUrl}
       poster={posterUrl}
-      preload="metadata"
+      preload="none"
       playsinline
       loop
       crossorigin="anonymous"></video>
@@ -173,10 +173,12 @@ const { videoUrl, posterUrl, fallbackUrl } = Astro.props;
 
     const abortController = new AbortController();
     const { signal } = abortController;
-    let renderer: WebGLRenderer;
-    let texture: VideoTexture;
-    let geometry: SphereGeometry;
-    let material: MeshBasicMaterial;
+    let renderer: WebGLRenderer | undefined;
+    let texture: VideoTexture | undefined;
+    let geometry: SphereGeometry | undefined;
+    let material: MeshBasicMaterial | undefined;
+    let resizeObserver: ResizeObserver | undefined;
+    let viewerReady = false;
 
     const camera = new PerspectiveCamera(72, 16 / 9, 0.1, 100);
     const scene = new Scene();
@@ -201,26 +203,8 @@ const { videoUrl, posterUrl, fallbackUrl } = Astro.props;
     let dragging = false;
     let motionEnabled = false;
 
-    try {
-      geometry = new SphereGeometry(10, 64, 40);
-      geometry.scale(-1, 1, 1);
-      texture = new VideoTexture(video);
-      texture.colorSpace = SRGBColorSpace;
-      material = new MeshBasicMaterial({ map: texture });
-      scene.add(new Mesh(geometry, material));
-
-      renderer = new WebGLRenderer({ antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.outputColorSpace = SRGBColorSpace;
-      stage.prepend(renderer.domElement);
-    } catch {
-      status.textContent =
-        'This browser could not start the 360 viewer. Please use the YouTube link below.';
-      root.classList.add('viewer-error');
-      return;
-    }
-
     const updateSize = (): void => {
+      if (!renderer) return;
       const width = stage.clientWidth;
       const height = stage.clientHeight;
       if (!width || !height) return;
@@ -230,6 +214,7 @@ const { videoUrl, posterUrl, fallbackUrl } = Astro.props;
     };
 
     const render = (): void => {
+      if (!renderer) return;
       if (!motionEnabled) {
         latitude = MathUtils.clamp(latitude, -85, 85);
         const phi = MathUtils.degToRad(90 - latitude);
@@ -242,6 +227,52 @@ const { videoUrl, posterUrl, fallbackUrl } = Astro.props;
         camera.lookAt(target);
       }
       renderer.render(scene, camera);
+    };
+
+    const initializePlayer = (): boolean => {
+      if (viewerReady) return true;
+
+      const videoSource = video.dataset.src;
+      if (!videoSource) {
+        status.textContent =
+          'The direct 360° video is unavailable. Please use the YouTube link below.';
+        root.classList.add('viewer-error');
+        return false;
+      }
+
+      try {
+        geometry = new SphereGeometry(10, 64, 40);
+        geometry.scale(-1, 1, 1);
+        texture = new VideoTexture(video);
+        texture.colorSpace = SRGBColorSpace;
+        material = new MeshBasicMaterial({ map: texture });
+        scene.add(new Mesh(geometry, material));
+
+        renderer = new WebGLRenderer({ antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.outputColorSpace = SRGBColorSpace;
+        stage.prepend(renderer.domElement);
+
+        resizeObserver = new ResizeObserver(updateSize);
+        resizeObserver.observe(stage);
+        updateSize();
+        renderer.setAnimationLoop(render);
+
+        video.src = videoSource;
+        video.load();
+        viewerReady = true;
+        return true;
+      } catch {
+        renderer?.setAnimationLoop(null);
+        texture?.dispose();
+        material?.dispose();
+        geometry?.dispose();
+        renderer?.dispose();
+        status.textContent =
+          'This browser could not start the 360 viewer. Please use the YouTube link below.';
+        root.classList.add('viewer-error');
+        return false;
+      }
     };
 
     const setPlayingState = (): void => {
@@ -259,6 +290,7 @@ const { videoUrl, posterUrl, fallbackUrl } = Astro.props;
 
     const startPlayback = async (): Promise<void> => {
       status.textContent = 'Loading 360° video…';
+      if (!initializePlayer()) return;
       try {
         await video.play();
         root.classList.add('viewer-started');
@@ -327,11 +359,6 @@ const { videoUrl, posterUrl, fallbackUrl } = Astro.props;
           'Motion control is unavailable. You can still drag to look around.';
       }
     };
-
-    const resizeObserver = new ResizeObserver(updateSize);
-    resizeObserver.observe(stage);
-    updateSize();
-    renderer.setAnimationLoop(render);
 
     if (!('DeviceOrientationEvent' in window)) {
       motionButton.hidden = true;
@@ -478,13 +505,15 @@ const { videoUrl, posterUrl, fallbackUrl } = Astro.props;
     cleanupMap.set(root, () => {
       abortController.abort();
       disableMotion();
-      resizeObserver.disconnect();
-      renderer.setAnimationLoop(null);
-      texture.dispose();
-      material.dispose();
-      geometry.dispose();
-      renderer.dispose();
+      resizeObserver?.disconnect();
+      renderer?.setAnimationLoop(null);
+      texture?.dispose();
+      material?.dispose();
+      geometry?.dispose();
+      renderer?.dispose();
       video.pause();
+      video.removeAttribute('src');
+      video.load();
       cleanupMap.delete(root);
     });
   }

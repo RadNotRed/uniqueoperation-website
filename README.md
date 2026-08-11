@@ -13,7 +13,7 @@ A modern, fast, responsive website for Unique Operation (U-Op), a drone services
 
 - **Fluid Design System:** Custom HSL color palettes matching light and dark themes using `light-dark()` properties. No flash of unthemed content (FOUC prevention via inline cookie checks).
 - **Smooth Client-Side Navigation:** Astro's `ClientRouter` provides instant transitions between pages while preserving header/footer states.
-- **Immersive 360° Video Page:** A custom WebGL video-sphere player with drag, touch, zoom, keyboard, fullscreen, and opt-in mobile motion controls, plus a YouTube fallback.
+- **Immersive 360° Video Page:** A click-to-load WebGL video-sphere player with drag, touch, zoom, keyboard, fullscreen, and opt-in mobile motion controls, plus a YouTube fallback.
 - **Custom Contact Questionnaire:** Custom-styled form that POSTs to a Google Form target endpoint via an invisible iframe to prevent redirection and bypass CORS boundaries. Includes premium real-time validation and a shake micro-animation for invalid fields.
 - **Details Accordion FAQ:** Built using native HTML `<details>` and `<summary>` tags for pure CSS transition and accessibility.
 - **Git Hooks Automation:** Automatically lint-stages and formats staged files using Prettier before every commit.
